@@ -1,0 +1,48 @@
+"""
+Fase 5 - Evaluación Final POA
+Nombre:Paola Diaz
+Curso: Fundamentos de Programación (213022) - UNAD
+Solución Problema 3: Cálculo de reabastecimiento de inventario.
+"""
+
+
+def calcular_cantidad_a_pedir(stock_actual: int, stock_minimo: int) -> int:
+    """
+    Calcula la cantidad exacta a pedir según el stock actual y el stock mínimo.
+    Retorna 0 si el stock actual es mayor o igual al mínimo requerido.
+    """
+    if stock_actual < 0 or stock_minimo < 0:
+        raise ValueError("Los valores de stock no pueden ser negativos.")
+
+    if stock_actual < stock_minimo:
+        return stock_minimo - stock_actual
+    return 0
+
+
+def generar_reporte_reabastecimiento(inventario: list) -> None:
+    """
+    Recorre la matriz de inventario e imprime el nombre del artículo
+    y la cantidad exacta a solicitar.
+    """
+    print("=== REPORTE DE REABASTECIMIENTO DE INVENTARIO ===")
+    for articulo in inventario:
+        _, nombre, stock_actual, stock_minimo = articulo
+        cantidad_pedir = calcular_cantidad_a_pedir(stock_actual, stock_minimo)
+        print(f"Artículo: {nombre} | Cantidad a pedir: {cantidad_pedir}")
+
+
+def main() -> None:
+    # Matriz con al menos 5 artículos: [Código, Nombre, Stock actual, Stock mínimo]
+    inventario = [
+        ["ART-01", "Teclado mecánico", 4, 10],
+        ["ART-02", "Mouse inalámbrico", 15, 12],
+        ["ART-03", "Cable HDMI 2.0", 8, 8],
+        ["ART-04", "Memoria USB 64GB", 2, 15],
+        ["ART-05", "Soporte de portátil", 6, 9],
+    ]
+
+    generar_reporte_reabastecimiento(inventario)
+
+
+if __name__ == "__main__":
+    main()
